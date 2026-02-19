@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { AppView, User } from '../types';
+import Logo from './Logo';
 
 interface SidebarProps {
   user: User;
@@ -20,9 +21,11 @@ const Sidebar: React.FC<SidebarProps> = ({ user, currentView, setView, onLogout 
 
   return (
     <aside className="w-72 bg-slate-950 border-r border-white/5 flex flex-col p-6 sticky top-0 h-screen z-50">
-      <div className="text-2xl font-black italic mb-10 text-white flex items-center">
-        <i className="fa-solid fa-vial-circle-check text-emerald-500 mr-3"></i>
-        Cohortia
+      <div className="flex items-center mb-10 group cursor-pointer" onClick={() => setView(AppView.DASHBOARD)}>
+        <Logo size="md" className="-ml-1 -mr-1 transition-transform duration-500 group-hover:scale-110" />
+        <div className="text-lg font-black italic text-white tracking-tighter uppercase">
+          ohortia
+        </div>
       </div>
       
       <nav className="flex-1 space-y-1">

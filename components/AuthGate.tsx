@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { User } from '../types';
+import Logo from './Logo';
 
 interface AuthGateProps {
   onLogin: (user: User) => void;
@@ -18,7 +19,6 @@ const AuthGate: React.FC<AuthGateProps> = ({ onLogin }) => {
     e.preventDefault();
 
     if (isLogin) {
-      // Logic for login
       const savedUsers = JSON.parse(localStorage.getItem('cohortia_users_db') || '[]');
       const user = savedUsers.find((u: any) => u.orcid === orcid && u.password === password);
       if (user) {
@@ -27,15 +27,11 @@ const AuthGate: React.FC<AuthGateProps> = ({ onLogin }) => {
         alert("Authentication failed. Check credentials.");
       }
     } else {
-      // Logic for signup
       if (!orcid || !name || !email || !password) {
         alert("Compulsory credentials required.");
         return;
       }
       
-      // Simulated ORCID verification: 
-      // In a real app, this would use OAuth and check name against API.
-      // We simulate success.
       const newUser: User = {
         orcid,
         name,
@@ -61,8 +57,11 @@ const AuthGate: React.FC<AuthGateProps> = ({ onLogin }) => {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/20 via-slate-900 to-black p-6">
       <div className="max-w-4xl w-full grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h1 className="text-7xl font-black italic tracking-tighter mb-6">Cohortia</h1>
+        <div className="flex flex-col items-start">
+          <div className="flex items-center mb-6 group">
+            <Logo size="xl" className="-ml-4 -mr-4 drop-shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-transform duration-700 group-hover:scale-110" />
+            <h1 className="text-6xl font-black italic tracking-tighter uppercase">ohortia</h1>
+          </div>
           <p className="text-xl text-slate-400 leading-relaxed mb-8">
             An <span className="text-white font-bold underline decoration-emerald-500">ORCID Verified</span> meritocracy transforming "Dark Data" into quantifiable talent portfolios.
           </p>
